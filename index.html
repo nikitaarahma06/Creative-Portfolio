@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Creative portfolio Nikita Rahma Setioputri &#x2014; Creative Project Manager, design & content.">
-<meta property="og:title" content="Nikita Rahma &#x2014; Creative Portfolio">
+<meta property="og:title" content="Nikita Rahma &#x2014; Creative Portofolio">
 <meta property="og:description" content="Design project, content project, dan reels karya Nikita Rahma Setioputri.">
 <meta property="og:image" content="thumb.png">
 <meta property="og:type" content="website">
@@ -244,6 +244,9 @@ section{position:relative}
 .vol{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 20px;margin-top:20px;scrollbar-color:var(--magenta) transparent}
 .vol .card{flex:0 0 clamp(150px,22vw,210px);aspect-ratio:9/16;scroll-snap-align:start;--r:0deg}
 .vol .card img{height:100%;object-fit:cover}
+.vol .card video{width:100%;height:100%;object-fit:cover;display:block;background:#1d1040;pointer-events:none}
+.vol .vplay{position:absolute;left:50%;top:50%;translate:-50% -50%;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:rgba(255,95,184,.92);color:#fff;font-size:16px;padding-left:3px;box-shadow:0 0 0 3px #fff;pointer-events:none;transition:transform .2s}
+.vol .card:hover .vplay{transform:scale(1.12)}
 .volnav{display:flex;gap:8px}
 @media (max-width:620px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -368,6 +371,115 @@ dialog.lb::backdrop{background:rgba(8,3,20,.9);backdrop-filter:blur(6px)}
 .slot:nth-child(3n+1){border-color:#ffd1ee #7a2a98 #7a2a98 #ffd1ee}
 .ib{background:var(--pk);color:#fff}
 .ib:hover{background:var(--pk-d)}
+
+/* ---- colorful & creative layer ---- */
+:root{--dith:repeating-conic-gradient(rgba(255,255,255,.12) 0 25%,transparent 0 50%) 0 0/6px 6px}
+.chapter .wrap,.contact .wrap{position:relative;z-index:1}
+.design,.content-ch{overflow:hidden}
+.design{background:var(--dith),linear-gradient(180deg,#ff8fd2 0%,#e27fe8 26%,#a9a0ff 55%,#7fc8ff 85%,#7fe0ee 100%)}
+.content-ch{background:var(--dith),linear-gradient(180deg,#7fe0ee 0%,#b98cff 22%,#ff9fdc 62%,#ffc2ec 100%);padding-bottom:calc(clamp(64px,9vw,110px) + 120px)}
+.contact{background:var(--dith),linear-gradient(180deg,#ffc2ec 0%,#ff8fd2 45%,#d46fe0 100%)}
+.design::before{content:"";position:absolute;left:0;right:0;bottom:22px;height:260px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.4) 0 2px,transparent 2px 14px);-webkit-mask:linear-gradient(0deg,#000,transparent);mask:linear-gradient(0deg,#000,transparent);animation:shim 3s linear infinite}
+@keyframes shim{to{background-position:0 28px}}
+.content-ch::before{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;pointer-events:none;background:#7be89a;clip-path:polygon(0 55%,12% 55%,12% 35%,28% 35%,28% 50%,44% 50%,44% 25%,62% 25%,62% 45%,78% 45%,78% 30%,92% 30%,92% 50%,100% 50%,100% 100%,0 100%)}
+.content-ch::after{height:80px;background:radial-gradient(circle at 20% 30%,#ff7ad1 0 3px,transparent 4px) 0 0/90px 40px,radial-gradient(circle at 70% 60%,#ffe24a 0 3px,transparent 4px) 0 0/110px 44px,#33c262;clip-path:polygon(0 40%,18% 40%,18% 20%,36% 20%,36% 45%,52% 45%,52% 15%,70% 15%,70% 40%,86% 40%,86% 25%,100% 25%,100% 100%,0 100%)}
+.stripe{height:14px;position:relative;z-index:2;background:repeating-linear-gradient(90deg,#ff5fb8 0 24px,#ffe24a 24px 48px,#4cc9ff 48px 72px,#7be89a 72px 96px,#b98cff 96px 120px);box-shadow:0 -4px 0 var(--deep),0 4px 0 var(--deep)}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:0}
+.fx-i{position:absolute;filter:drop-shadow(0 4px 0 rgba(74,15,72,.5));animation:bob 3.6s ease-in-out infinite}
+@media (max-width:900px){.fx{display:none}}
+.sparkles{position:absolute;inset:0;pointer-events:none;z-index:0}
+.sparkles i{position:absolute;width:var(--s);height:var(--s);animation:tw 2.4s steps(2) infinite;animation-delay:var(--d)}
+@keyframes tw{50%{opacity:.15;transform:scale(.5)}}
+.pxh::before,.pxh::after{content:"";display:inline-block;width:.42em;height:.95em;background:var(--sword) center/contain no-repeat;vertical-align:-.1em;margin-inline:.35em;filter:drop-shadow(.06em .08em 0 var(--deep))}
+@media (max-width:700px){.pxh::before,.pxh::after{display:none}}
+
+/* per-project colors */
+.proj:nth-child(5n+1){--ac:#ff5fb8;--acd:#c9157f;--bg:#ffecf8}
+.proj:nth-child(5n+2){--ac:#9b5cff;--acd:#5a22b8;--bg:#eee4ff}
+.proj:nth-child(5n+3){--ac:#33c262;--acd:#1f7a3f;--bg:#dcfbe6}
+.proj:nth-child(5n+4){--ac:#ffb000;--acd:#a86500;--bg:#fff4c4}
+.proj:nth-child(5n){--ac:#2fb6f0;--acd:#0b6f9e;--bg:#d9f3ff}
+.info{background:var(--bg,#ffecf8);border-color:var(--ac,#ff5fb8)}
+.info .num{color:var(--acd,#8a2a90)}
+.info h3{color:var(--acd,#c9157f);text-shadow:2px 2px 0 #fff}
+.info p{color:#3a1050}
+.info .badge{border-color:var(--acd,#c9157f);color:var(--acd,#c9157f)}
+.proj .card{border-color:var(--ac,#fff)}
+.stat:nth-child(1){border-color:#ffd1ee}.stat:nth-child(2){border-color:#ffe24a}.stat:nth-child(3){border-color:#4cc9ff}.stat:nth-child(4){border-color:#7be89a}
+.slot{box-shadow:inset 0 -5px 0 var(--sc,#ff5fb8)}
+.slot:nth-child(6n+2){--sc:#ffe24a}.slot:nth-child(6n+3){--sc:#4cc9ff}.slot:nth-child(6n+4){--sc:#7be89a}.slot:nth-child(6n+5){--sc:#b98cff}.slot:nth-child(6n){--sc:#ff8a3d}
+.split .box:nth-child(1){border-color:#ffe24a}.split .box:nth-child(2){border-color:#4cc9ff}
+.split .box:nth-child(1) .neon{background:rgba(224,24,138,.85)}.split .box:nth-child(2) .neon{background:rgba(90,60,200,.88)}
+.phone:nth-child(4n+1){border-color:#ffd1ee}.phone:nth-child(4n+2){border-color:#ffe24a}.phone:nth-child(4n+3){border-color:#4cc9ff}.phone:nth-child(4n){border-color:#7be89a}
+.reel:nth-child(3n+2) h4{background:#9b5cff}.reel:nth-child(3n) h4{background:#2fb6f0}
+.cbox{position:relative}
+.cbox::before{content:"";position:absolute;left:-3px;right:-3px;top:-3px;height:12px;background:repeating-linear-gradient(90deg,#ff5fb8 0 24px,#ffe24a 24px 48px,#4cc9ff 48px 72px,#7be89a 72px 96px)}
+
+/* ---- tools fit + AI lower thirds ---- */
+.slot{width:clamp(84px,10.6vw,104px)}
+.slot small{font-size:8px;letter-spacing:0;overflow-wrap:normal;word-break:keep-all}
+.lts{display:flex;flex-wrap:wrap;gap:20px 24px;margin-top:16px}
+.lt{position:relative;display:flex;align-items:stretch;width:min(100%,330px);height:68px;overflow:hidden;filter:drop-shadow(3px 3px 0 var(--deep))}
+.lt-bar{flex:0 0 12px;background:var(--c);transform-origin:center;animation:ltbar 7s var(--d,0s) infinite}
+.lt-box{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:0 14px;background:rgba(42,10,58,.95);border:3px solid var(--c);border-left:0;animation:ltbox 7s var(--d,0s) infinite}
+.lt-ic{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;background:var(--c);color:#fff;font-family:var(--f-px);font-size:14px;text-shadow:2px 2px 0 var(--deep);box-shadow:2px 2px 0 var(--deep)}
+.lt-tx{min-width:0}
+.lt-tx b{display:block;font-family:var(--f-px);font-weight:400;font-size:12px;line-height:1.4;color:#fff;text-shadow:2px 2px 0 var(--deep)}
+.lt-role{display:block;font-family:var(--f-pixel);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);animation:ltrole 7s var(--d,0s) infinite}
+@keyframes ltbar{0%{transform:scaleY(0)}7%,86%{transform:scaleY(1)}94%,100%{transform:scaleY(0)}}
+@keyframes ltbox{0%,6%{transform:translateX(-105%)}17%,84%{transform:translateX(0)}94%,100%{transform:translateX(-105%)}}
+@keyframes ltrole{0%,15%{clip-path:inset(0 100% 0 0)}26%,80%{clip-path:inset(0)}90%,100%{clip-path:inset(0 100% 0 0)}}
+.lt-bar,.lt-box,.lt-role{animation-fill-mode:backwards}
+@media (prefers-reduced-motion:reduce){.lt-bar,.lt-box,.lt-role{animation:none!important;transform:none!important;clip-path:none!important}}
+
+/* ---- hotbar selector animation ---- */
+.slot{animation:slotsel 6.6s ease-in-out infinite}
+.hotbar:hover .slot{animation-play-state:paused}
+@keyframes slotsel{
+ 0%,8%{transform:translateY(-10px);box-shadow:inset 0 -5px 0 var(--sc,#ff5fb8),0 0 0 3px #fff,0 0 26px rgba(255,255,255,.85)}
+ 13%,100%{transform:none;box-shadow:inset 0 -5px 0 var(--sc,#ff5fb8),0 0 0 0 #fff,0 0 0 rgba(255,255,255,0)}}
+
+/* ---- neat project grids ---- */
+.stack{align-items:stretch;gap:12px}
+.stack.offset > .card:nth-child(even){margin-top:0}
+.stack .card{rotate:0deg;aspect-ratio:4/5;background:#ffeaf7}
+.stack .card img{width:100%;height:100%;object-fit:contain}
+.stack .card:hover,.stack .card:focus-visible{transform:translateY(-6px) scale(1.03)}
+.proj .stack{padding:14px;background:rgba(255,255,255,.28);border:3px solid var(--ac,#ff5fb8);border-radius:6px;box-shadow:0 0 0 3px var(--deep),0 8px 0 3px var(--deep)}
+.box .stack{padding:0;background:none;border:0;box-shadow:none}
+@media (max-width:520px){.stack.offset > .card:nth-child(even){margin-top:0}.proj .stack{padding:10px;gap:10px}}
+
+/* ---- CV download button ---- */
+.gmenu{align-items:center}
+.gmenu a.cvbtn{padding:10px 18px;border-radius:999px;background:linear-gradient(#fff08a,#ffb800);color:#4a0f48;text-shadow:none;border:3px solid #fff;box-shadow:0 0 0 3px var(--deep),0 5px 0 3px #5a0a3d;transition:transform .15s}
+.gmenu a.cvbtn:hover{color:#4a0f48;transform:translateY(-3px)}
+.gmenu a.cvbtn:hover::before{content:none}
+.gmenu a.cvbtn:active{transform:translateY(3px)}
+.nav a.l.cv{background:linear-gradient(#fff08a,#ffb800);color:#4a0f48;border:2px solid #fff}
+.nav a.l.cv:hover{background:#ffe24a;color:#4a0f48}
+
+/* ---- experience cards ---- */
+.job-group{display:flex;align-items:center;gap:12px;margin:28px 0 16px;font-family:var(--f-px);font-weight:400;font-size:11px;line-height:1.5;color:#fff;text-shadow:2px 2px 0 var(--deep)}
+.job-group::after{content:"";flex:1;height:4px;background:repeating-linear-gradient(90deg,#fff 0 8px,transparent 8px 14px);opacity:.7}
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 20px}
+.job{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px 28px;background:var(--bg,#ffecf8);border:3px solid var(--ac,#ff5fb8);border-radius:6px;box-shadow:0 0 0 3px var(--deep),0 8px 0 3px var(--deep);transition:transform .2s}
+.job::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--ac,#ff5fb8)}
+.job:hover{transform:translateY(-4px)}
+.job:nth-child(5n+1){--ac:#ff5fb8;--acd:#c9157f;--bg:#ffecf8}
+.job:nth-child(5n+2){--ac:#9b5cff;--acd:#5a22b8;--bg:#eee4ff}
+.job:nth-child(5n+3){--ac:#33c262;--acd:#1f7a3f;--bg:#dcfbe6}
+.job:nth-child(5n+4){--ac:#ffb000;--acd:#a86500;--bg:#fff4c4}
+.job:nth-child(5n){--ac:#2fb6f0;--acd:#0b6f9e;--bg:#d9f3ff}
+.job-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.job-date{font-family:var(--f-pixel);font-size:11px;color:var(--acd)}
+.job-now{font-family:var(--f-px);font-size:8px;padding:4px 6px;background:var(--grass-2);color:#fff;text-shadow:1px 1px 0 var(--deep);box-shadow:2px 2px 0 var(--deep);animation:jobblink 1.6s steps(2) infinite}
+@keyframes jobblink{50%{opacity:.55}}
+.job-role{margin:0;font-family:var(--f-px);font-weight:400;font-size:clamp(11px,1.4vw,13px);line-height:1.7;color:var(--acd)}
+.job-org{font-weight:700;font-size:15px;color:#3a1050}
+.job-txt{font-size:15px;line-height:1.65;color:#3a1050}
+.job-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:8px 0 0}
+.job-tags li{font-family:var(--f-pixel);font-size:10px;padding:4px 8px;border:2px solid var(--acd);color:var(--acd);background:rgba(255,255,255,.65);border-radius:4px}
+.crow a#em,.crow a#ph{text-decoration:underline}
 </style>
 <style>html,body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -380,6 +492,7 @@ dialog.lb::backdrop{background:rgba(8,3,20,.9);backdrop-filter:blur(6px)}
       <li><a class="l" href="#design">Design</a></li>
       <li><a class="l" href="#content">Content</a></li>
       <li><a class="l" href="#contact">Contact</a></li>
+      <li><a class="l cv" href="CV_Nikita_Rahma_Setioputri.pdf" download>CV &#8595;</a></li>
     </ul>
   </div>
 </nav>
@@ -395,6 +508,7 @@ dialog.lb::backdrop{background:rgba(8,3,20,.9);backdrop-filter:blur(6px)}
       <li><a href="#content">Content</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a href="https://nikitaarahma06.github.io/Portfolio_Nikita-Rahma/" target="_blank" rel="noopener">Web Based &#8599;</a></li>
+      <li><a class="cvbtn" href="CV_Nikita_Rahma_Setioputri.pdf" download>Download CV &#8595;</a></li>
     </ul>
     <div class="hero-mid">
       <h1 class="title" aria-label="Creative Portofolio">
@@ -448,8 +562,8 @@ dialog.lb::backdrop{background:rgba(8,3,20,.9);backdrop-filter:blur(6px)}
 
         <div class="contacts">
           <a class="pbtn" href="https://www.linkedin.com/in/nikita-rahma-setioputri" target="_blank" rel="noopener"><small>LinkedIn</small><span>in/nikita-rahma-setioputri</span></a>
-          <a class="pbtn" href="mailto:nikitaarahma@gmail.com"><small>E-mail</small><span>nikitaarahma@gmail.com</span></a>
-          <a class="pbtn" href="tel:+6281331160745"><small>Phone</small><span>0813 3116 0745</span></a>
+          <a class="pbtn" href="https://mail.google.com/mail/?view=cm&fs=1&to=nikitaarahma@gmail.com" target="_blank" rel="noopener"><small>E-mail &middot; Gmail</small><span>nikitaarahma@gmail.com</span></a>
+          <a class="pbtn" href="https://wa.me/6281331160745" target="_blank" rel="noopener"><small>WhatsApp</small><span>0813 3116 0745</span></a>
         </div>
       </div>
 
@@ -464,6 +578,15 @@ dialog.lb::backdrop{background:rgba(8,3,20,.9);backdrop-filter:blur(6px)}
 
     <span class="eyebrow sect-label">Inventory &middot; Tools</span>
     <div class="hotbar rv" id="tools" aria-label="Tools"></div>
+
+    <span class="eyebrow sect-label" style="margin-top:34px">AI Assistants</span>
+    <div class="lts rv" id="lts" aria-label="AI assistants"></div>
+
+    <span class="eyebrow sect-label">Experience</span>
+    <h3 class="job-group">Related experience</h3>
+    <div class="jobs" id="jobs1"></div>
+    <h3 class="job-group">Organization</h3>
+    <div class="jobs" id="jobs2"></div>
 
     <span class="eyebrow sect-label">Achievements &middot; Content highlights</span>
     <div class="stats rv" aria-label="Hasil konten">
@@ -554,9 +677,9 @@ dialog.lb::backdrop{background:rgba(8,3,20,.9);backdrop-filter:blur(6px)}
       <span class="plate sm" style="margin-bottom:18px">MODULE 04</span>
       <h2 class="pxh">CONTACT ME</h2>
       <div class="clist">
-        <div class="crow"><span id="em">nikitaarahma@gmail.com</span><button class="copy" type="button" data-copy="em">Copy</button></div>
+        <div class="crow"><a id="em" href="https://mail.google.com/mail/?view=cm&fs=1&to=nikitaarahma@gmail.com" target="_blank" rel="noopener">nikitaarahma@gmail.com</a><button class="copy" type="button" data-copy="em">Copy</button></div>
         <div class="crow"><a href="https://www.linkedin.com/in/nikita-rahma-setioputri" target="_blank" rel="noopener">linkedin.com/in/nikita-rahma-setioputri</a></div>
-        <div class="crow"><span id="ph">081331160745</span><button class="copy" type="button" data-copy="ph">Copy</button></div>
+        <div class="crow"><a id="ph" href="https://wa.me/6281331160745" target="_blank" rel="noopener">081331160745</a><button class="copy" type="button" data-copy="ph">Copy</button></div>
       </div>
       <div class="hp" aria-hidden="true">
         <div class="hearts" id="hearts"></div>
@@ -596,7 +719,7 @@ st.addEventListener('click',()=>{go(n+1);auto()});db.forEach((b,i)=>b.addEventLi
 const pf=$('#pf');pf.innerHTML=[...pf.textContent].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('');
 
 /* ---- Pixel art from grids ---- */
-const PAL={g:'#33c262',G:'#1f8f49',l:'#7be89a',b:'#7a4a2a',r:'#e8364f',w:'#fff4f8',p:'#ff9bd8',P:'#c868d8',v:'#8f6bff',y:'#ffe24a',o:'#ff8a3d',k:'#2a1150',R:'#ff2d55',u:'#9b5cff',U:'#e0c8ff',c:'#4cc9ff',C:'#c8f1ff'};
+const PAL={g:'#33c262',G:'#1f8f49',l:'#7be89a',b:'#7a4a2a',r:'#e8364f',w:'#fff4f8',p:'#ff9bd8',P:'#c868d8',v:'#8f6bff',y:'#ffe24a',o:'#ff8a3d',k:'#2a1150',R:'#ff2d55',u:'#9b5cff',U:'#e0c8ff',c:'#4cc9ff',C:'#c8f1ff',s:'#dfe6f5',S:'#9aa6c4',O:'#ffd23f',B:'#d9983a'};
 function px(rows,scale){const h=rows.length,w=Math.max(...rows.map(r=>r.length));let s='';rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(PAL[c])s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PAL[c]}"/>`}));return `<svg viewBox="0 0 ${w} ${h}" width="${w*scale}" height="${h*scale}">${s}</svg>`}
 const TREE=["....l....","...lgl...","..lgggl..","...ggg...","..lgggl..",".lgggggl.","..ggGgg..",".lggGggl.","lgggGgggl",".ggGGGgg.","lgggGgggl","...GbG...","....b....","....b...."];
 const MUSH=["..rrrrr..",".rrwrrrr.","rrrrrrwrr","rwrrrrrrr","rrrrwrrrr",".kwwwwwk.","..wwkww..","..wwwww..","..wwwww.."];
@@ -615,20 +738,58 @@ $('#gems').innerHTML=px(GEM,4)+px(DIA,4)+px(GEM,4);
 $('#adeco').innerHTML=`<span style="left:3%">${px(FLOWER,6)}</span><span style="left:14%">${px(FLOWER,5)}</span><span style="right:5%">${px(FLOWER,7)}</span><span style="right:18%">${px(FLOWER,5)}</span>`;
 $('#hearts').innerHTML=[0,1,2,3,4].map(i=>px(HEART,4.3).replace('<svg ',`<svg style="--i:${i}" `)).join('');
 
+/* ---- creative pixel decor ---- */
+const LOTUS=["....p....","...pwp...",".p.pwp.p.","pppwywppp",".PpppppP.","..PPPPP.."];
+const LILY=["...ggggggg...",".gggllllgggg.","gglllggggGggg","gggggggG..ggg",".ggGGGGGGGgg.","...GGGGGGG..."];
+const SWORD=["..s..","..s..","..s..","..S..","..s..","..s..","..S..",".OOO.","..b..","..b..","..O.."];
+const COOKIE=["..BBBBB..",".BBkBBBB.","BBBBBBkBB","BkBBBBBBB","BBBBkBBBB","BBBBBBBkB","BBkBBBBBB",".BBBBkBB.","..BBBBB.."];
+const tint=(svg,a,b)=>svg.replaceAll('#9b5cff',a).replaceAll('#e0c8ff',b);
+const gold=svg=>svg.replaceAll('#4cc9ff','#ffd23f').replaceAll('#c8f1ff','#fff3b0');
+const RUBY=n=>tint(px(GEM,n),'#ff3f6e','#ffc2d0'), EMER=n=>tint(px(GEM,n),'#2fd27a','#c8ffe0');
+const svgUri=(rows)=>{const t=px(rows,1).replace('<svg ','<svg shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" ');return `url("data:image/svg+xml,${encodeURIComponent(t)}")`};
+document.documentElement.style.setProperty('--sword',svgUri(SWORD));
+const FXI={
+ about:[[px(GEM,5),'1.5%','6%'],[px(DIA,5),'93%','10%'],[RUBY(4),'96%','48%'],[px(LOTUS,5),'2%','55%'],[EMER(4),'90%','78%'],[px(COOKIE,4),'3%','86%']],
+ design:[[px(LILY,6),'1%','13.5%'],[px(LOTUS,5),'92%','9%'],[px(GEM,5),'95%','24%'],[px(LILY,5),'0%','36%'],[px(LOTUS,5),'93%','46%'],[px(DIA,5),'2%','58%'],[px(LILY,6),'91%','66%'],[RUBY(4),'1%','80%'],[px(LOTUS,5),'94%','88%']],
+ content:[[EMER(5),'2%','8%'],[px(COOKIE,5),'94%','12%'],[px(DIA,5),'1%','30%'],[px(GEM,5),'95%','40%'],[px(LOTUS,5),'2%','55%'],[RUBY(4),'93%','66%'],[gold(px(DIA,5)),'1%','78%']],
+ contact:[[px(GEM,6),'6%','12%'],[px(DIA,6),'90%','16%'],[px(COOKIE,5),'8%','60%'],[px(LOTUS,6),'88%','56%']]
+};
+Object.entries(FXI).forEach(([id,list])=>{const sec=document.getElementById(id);if(!sec)return;
+ const w=document.createElement('div');w.className='fx';w.setAttribute('aria-hidden','true');
+ w.innerHTML=list.map(([g,x,y],i)=>`<span class="fx-i" style="left:${x};top:${y};animation-delay:${(-i*.7).toFixed(1)}s">${g}</span>`).join('');
+ sec.prepend(w)});
+document.querySelectorAll('.chapter,.contact').forEach((sec,si)=>{
+ const r=rng(si+7),cols=['#ffffff','#ffe24a','#4cc9ff','#ff5fb8','#7be89a'],f=document.createElement('div');
+ f.className='sparkles';f.setAttribute('aria-hidden','true');
+ f.innerHTML=Array.from({length:18},(_,i)=>`<i style="left:${(r()*100).toFixed(1)}%;top:${(r()*100).toFixed(1)}%;background:${cols[i%5]};--d:${(r()*3).toFixed(2)}s;--s:${4+Math.floor(r()*3)*2}px"></i>`).join('');
+ sec.prepend(f)});
+document.querySelectorAll('#about,#design,#content,#contact').forEach(el=>{const d=document.createElement('div');d.className='stripe';d.setAttribute('aria-hidden','true');el.before(d)});
+
 /* ---- Tools marquee ---- */
 const TOOLS=['Canva','Photoshop','Illustrator','CapCut','VN Editor','PowerPoint','Word','Excel','Trello','Anchor','TikTok'];
-$('#tools').innerHTML=TOOLS.map(t=>`<div class="slot"><span class="ic">${t.slice(0,2)}</span><small>${t}</small></div>`).join('');
+$('#tools').innerHTML=TOOLS.map((t,i)=>`<div class="slot" style="animation-duration:${(TOOLS.length*.6).toFixed(1)}s;animation-delay:${(i*.6).toFixed(1)}s"><span class="ic">${t.slice(0,2)}</span><small>${t}</small></div>`).join('');
+
+/* ---- AI lower thirds ---- */
+const AIS=[['Claude','AI Assistant','#ff8a3d','C'],['ChatGPT','AI Assistant','#33c262','G'],['Antigravity','AI Coding Tool','#4cc9ff','A']];
+$('#lts').innerHTML=AIS.map(([n,r,c,i],k)=>`<div class="lt" style="--c:${c};--d:${(k*1.1).toFixed(1)}s"><i class="lt-bar"></i><div class="lt-box"><span class="lt-ic">${i}</span><span class="lt-tx"><b>${n}</b><small class="lt-role">${r}</small></span></div></div>`).join('');
+
+/* ---- Experience cards ---- */
+const JOBS1=[["Aug 2026 – Present", true, "Freelance Content Creator & Content Planner", "MyApotek", "I plan monthly content and creative concepts through research, ideation, and social media planning built around brand goals and the audience. I also produce the visuals myself, from graphic design to video shooting, editing, and on-camera talent, including 100+ product catalog designs every month.", ["100+ designs / month", "Content planning", "Video & design"]], ["Jan 2026 – Present", true, "Project Manager Media & Marketing", "Brighton Real Estate", "I manage and distribute 400+ design and video requests each month through a Trello-based tracking system, keeping delivery on time against SLAs and deadlines. I coordinate a 12-member creative team to keep content flowing across social media, plan monthly shooting schedules, classes, and photo sessions, and support major company events with team, schedule, and multimedia coordination.", ["400+ requests / month", "12-member team", "Trello"]], ["Jul 2025 – Jan 2026", false, "Design and Multimedia Admin (Creative Role)", "Brighton Real Estate", "I ran end-to-end design workflows for 400+ monthly requests, from task assignment and tracking to reporting and template approval that kept the brand consistent. I monitored projects in Trello with detailed task entries and monthly performance reports, wrote SOPs, modules, and forms, and trained headquarters and branch staff, including evaluating the training results.", ["400+ requests / month", "SOPs & training", "Trello"]], ["Oct 2022 – Present", true, "Private Tutor", "Superprof", "I tutor Biology, Chemistry, and Basic Statistics, adapting how I explain ideas to each student's learning profile and needs. Beyond lessons and assignments, I help students build problem-solving, critical-thinking, and effective study skills.", ["Biology", "Chemistry", "Basic Statistics"]], ["Nov – Dec 2024", false, "Clinical Nutritionist Intern", "PHC Hospital", "I developed 13 Nutrition Care Process (ADIME) plans for a range of hospital cases, coordinated therapeutic diets, tracked patient progress, and prepared meals for 100+ patients. I also initiated a hospital-wide education and health promotion program.", ["13 ADIME plans", "100+ patients", "Health promotion"]], ["Sep – Oct 2024", false, "Community Nutritionist Intern", "Sidotopo Health Center", "I created and ran the GALTARI program, which raised maternal nutrition knowledge by 100% and strengthened community engagement. I also led nutrition education sessions and home visits, and helped plan two months of PMT schedules for toddlers and the elderly.", ["GALTARI program", "100% knowledge increase", "Home visits"]]],JOBS2=[["Dec 2022 – Jan 2024", false, "Vice Chief of Community Services", "Catholic Student Community (UKMKK UNAIR)", "I led the community service team's events and programs, including planning and running Algonz Charity at a nursing home with 25 elderly participants. I also organized the Algonz Anniversary main event, attended by 100+ people, and held monthly meetings with the team.", ["25 elderly participants", "100+ attendees"]], ["Jan 2022 – Dec 2022", false, "Media Public Relation Staff", "Catholic Student Community (UKMKK UNAIR)", "I managed an Instagram account with 1,900+ followers, wrote scripts for and handled the \"PodSkuy\" podcast on YouTube and Spotify, and tracked cross-division design and documentation requests in Trello to keep them aligned with project instructions.", ["1,900+ followers", "PodSkuy podcast", "Trello"]]];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const jobHTML=j=>`<article class="job rv"><div class="job-top"><span class="job-date">${esc(j[0])}</span>${j[1]?'<span class="job-now">NOW</span>':''}</div><h4 class="job-role">${esc(j[2])}</h4><p class="job-org">${esc(j[3])}</p><p class="job-txt">${esc(j[4])}</p><ul class="job-tags">${j[5].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></article>`;
+$('#jobs1').innerHTML=JOBS1.map(jobHTML).join('');$('#jobs2').innerHTML=JOBS2.map(jobHTML).join('');
 
 /* ---- Data ---- */
 const M='';
 const P={
  fl:{t:'Fast Loan',c:'Brighton',d:'A facility provided by Brighton to assist consumers with their financial needs by offering credit and funding solutions through a safe, fast, and convenient process.',tools:['Canva'],n:4,cols:4},
- pp:{t:'Primary Project',c:'Brighton Real Estate',d:'New property listings directly from developers handled through Brighton Real Estate, a major digital property broker network in Indonesia headquartered in Surabaya.',tools:['Canva','Illustrator'],n:7,cols:4},
+ pp:{t:'Primary Project',c:'Brighton Real Estate',d:'New property listings directly from developers handled through Brighton Real Estate, a major digital property broker network in Indonesia headquartered in Surabaya.',tools:['Canva','Illustrator'],n:8,cols:4},
  lsp:{t:'LSP',c:'Brighton \u00b7 CRA',d:'An independent institution responsible for the assessment and certification of Property Advisors, Business Managers, Business Managers (Promote), and Principals.',tools:['Canva'],n:6,cols:3},
  rx:{t:'Renix',c:'Brighton Real Estate',d:'Premium international property investment service by Brighton Real Estate that helps Indonesian buyers purchase overseas real estate.',tools:['Canva'],n:4,cols:4},
  ppt:{t:'PPT',c:'Brighton \u00b7 Renix',d:'Designing PowerPoint covers and customized presentations based on specific requests.',tools:['Canva','Photoshop'],n:4,cols:2},
  vb:{t:'Virtual Background',c:'Podcast Skuy \u00b7 KMK St. Algonz',d:'Virtual backgrounds for podcast episodes and community events, each built around the episode\u2019s theme.',tools:['Canva'],n:6,cols:3},
  cb:{t:'Cover & Bumper',c:'Podcast Skuy',d:'YouTube covers and bumpers for podcast episodes, styled as a stage with curtains so every episode feels like a show.',tools:['Canva'],n:4,cols:2},
+ dm:{t:'Designmm.carrd.co',c:'Brighton Real Estate',d:'A centralized Carrd website I built to simplify access to design templates and creative materials for 100+ branch admins, streamlining asset distribution and rated 10/10 effective in a user feedback survey.',tools:['Carrd'],n:3,cols:3},
 };
 const CAP={gb:['Guidebook \u00b7 Pesta Nama KMK St. Algonz 2022','Panduan Lomba KTI \u00b7 Nutribe Amazi 2022','Lomba Lektor \u00b7 BKSN KMK St. Algonz 2022','Panduan Lomba Cipta Resep \u00b7 Nutribe Amazi 2022'],cg:['Connect \u00b7 Mabar Yuk','Grace','Happy Kinderjoy','Start from Beginning']};
 const sets={};
@@ -651,8 +812,8 @@ const REELS=[
  {i:6,t:'Display UKM',d:'Created content that reached a total of <b>4,200+ views</b> and successfully attracted <b>150+ participants</b> for the UKM internship.'}];
 sets.st=REELS.map(r=>({src:`${M}st${r.i}.webp`,t:r.t}));
 $('#reels').innerHTML=REELS.map((r,i)=>`<div class="reel rv"><button class="card" type="button" data-k="st" data-i="${i}" aria-label="Lihat ${r.t}"><img src="${M}st${r.i}.webp" alt=""></button><h4>${r.t}</h4><p>${r.d}</p></div>`).join('');
-sets.vo=Array.from({length:5},(_,i)=>({src:`${M}vo${i+1}.webp`,t:'Volunteer'}));
-$('#vol').innerHTML=sets.vo.map((x,i)=>`<button class="card" type="button" data-k="vo" data-i="${i}" aria-label="Lihat volunteer ${i+1}"><img src="${x.src}" alt=""></button>`).join('');
+sets.vo=Array.from({length:5},(_,i)=>({video:`${M}vo${i+1}.mp4`,t:'Volunteer'}));
+$('#vol').innerHTML=sets.vo.map((x,i)=>`<button class="card vcard" type="button" data-k="vo" data-i="${i}" aria-label="Putar volunteer ${i+1}"><video src="${x.video}#t=0.1" muted playsinline preload="metadata"></video><span class="vplay" aria-hidden="true">\u25b6</span></button>`).join('');
 document.querySelectorAll('[data-vol]').forEach(b=>b.addEventListener('click',()=>{const v=$('#vol');v.scrollBy({left:+b.dataset.vol*v.clientWidth*.8,behavior:RM?'auto':'smooth'})}));
 $('#vol').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();$('#vol').scrollBy({left:(e.key==='ArrowRight'?1:-1)*220,behavior:'smooth'})}});
 
