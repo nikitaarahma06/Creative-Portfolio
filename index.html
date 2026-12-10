@@ -487,6 +487,11 @@ dialog.lb::backdrop{background:rgba(8,3,20,.9);backdrop-filter:blur(6px)}
 .stack{align-items:start}
 .stack .card.land,[data-set] .card.land{background:#ffeaf7}
 .stack .card.land img,[data-set] .card.land img{width:100%;height:100%;object-fit:cover}
+/* wide (landscape) project: no portrait frame, no stacking */
+.stack.wide{gap:16px}
+.stack.wide .card{aspect-ratio:16/10;rotate:0deg}
+.stack.wide .card:first-child{grid-column:1/-1}
+.stack.wide .card img{width:100%;height:100%;object-fit:cover;object-position:top}
 </style>
 </head>
 <body>
@@ -795,17 +800,17 @@ const P={
  ppt:{t:'PPT',c:'Brighton \u00b7 Renix',d:'Designing PowerPoint covers and customized presentations based on specific requests.',tools:['Canva','Photoshop'],n:4,cols:2},
  vb:{t:'Virtual Background',c:'Podcast Skuy \u00b7 KMK St. Algonz',d:'Virtual backgrounds for podcast episodes and community events, each built around the episode\u2019s theme.',tools:['Canva'],n:6,cols:3},
  cb:{t:'Cover & Bumper',c:'Podcast Skuy',d:'YouTube covers and bumpers for podcast episodes, styled as a stage with curtains so every episode feels like a show.',tools:['Canva'],n:4,cols:2},
- dm:{t:'Designmm.carrd.co',c:'Brighton Real Estate',d:'A centralized Carrd website I built to simplify access to design templates and creative materials for 100+ branch admins, streamlining asset distribution and rated 10/10 effective in a user feedback survey.',tools:['Carrd'],n:6,cols:3},
+ dm:{t:'Designmm.carrd.co',c:'Brighton Real Estate',d:'A centralized Carrd website I built to simplify access to design templates and creative materials for 100+ branch admins, streamlining asset distribution and rated 10/10 effective in a user feedback survey.',tools:['Carrd'],n:3,cols:2,ids:[4,5,6],wide:true},
 };
 const CAP={gb:['Guidebook \u00b7 Pesta Nama KMK St. Algonz 2022','Panduan Lomba KTI \u00b7 Nutribe Amazi 2022','Lomba Lektor \u00b7 BKSN KMK St. Algonz 2022','Panduan Lomba Cipta Resep \u00b7 Nutribe Amazi 2022'],cg:['Connect \u00b7 Mabar Yuk','Grace','Happy Kinderjoy','Start from Beginning']};
 const sets={};
-const imgs=(k,n)=>Array.from({length:n},(_,i)=>({src:`${M}${k}${i+1}.webp`,cap:(CAP[k]||[])[i]||''}));
+const imgs=(k,n,ids)=>Array.from({length:n},(_,i)=>({src:`${M}${k}${ids?ids[i]:i+1}.webp`,cap:(CAP[k]||[])[i]||''}));
 function cardsHTML(k,list,showCap){sets[k]=list.map((x,i)=>({...x,t:(P[k]?.t)||x.cap}));return list.map((x,i)=>`<button class="card" type="button" data-k="${k}" data-i="${i}" aria-label="Lihat ${(P[k]?.t||x.cap||'karya')} ${i+1}"><img src="${x.src}" alt="">${showCap&&x.cap?`<span class="cap">${x.cap}</span>`:''}</button>`).join('')}
 $('#projects').innerHTML=Object.entries(P).map(([k,p],idx)=>`
  <article class="proj ${idx%2?'flip':''}">
   <div class="info rv-l"><span class="num pixel">Project ${String(idx+1).padStart(2,'0')} / ${String(Object.keys(P).length).padStart(2,'0')}</span><h3>${p.t}</h3><p>${p.d}</p>
    <div class="badges"><span class="badge client">${p.c}</span>${p.tools.map(t=>`<span class="badge">${t}</span>`).join('')}</div></div>
-  <div class="stack ${p.n>=3&&p.cols>2?'offset':''} rv" style="--cols:${p.cols}">${cardsHTML(k,imgs(k,p.n),false)}</div>
+  <div class="stack ${p.wide?'wide':(p.n>=3&&p.cols>2?'offset':'')} rv" style="--cols:${p.cols}">${cardsHTML(k,imgs(k,p.n,p.ids),false)}</div>
  </article>`).join('');
 document.querySelectorAll('[data-set]').forEach(el=>{const k=el.dataset.set;el.innerHTML=cardsHTML(k,imgs(k,4),true)});
 
