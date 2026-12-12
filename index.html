@@ -825,7 +825,7 @@ const REELS=[
  {i:6,t:'Display UKM',d:'Created content that reached a total of <b>4,200+ views</b> and successfully attracted <b>150+ participants</b> for the UKM internship.'}];
 sets.st=REELS.map(r=>({src:`${M}st${r.i}.webp`,t:r.t}));
 $('#reels').innerHTML=REELS.map((r,i)=>`<div class="reel rv"><button class="card" type="button" data-k="st" data-i="${i}" aria-label="Lihat ${r.t}"><img src="${M}st${r.i}.webp" alt=""></button><h4>${r.t}</h4><p>${r.d}</p></div>`).join('');
-const VO_COUNT=7;
+const VO_COUNT=6;
 sets.vo=Array.from({length:VO_COUNT},(_,i)=>({video:`${M}vo${i+1}.mp4`,t:'Volunteer'}));
 $('#vol').innerHTML=sets.vo.map((x,i)=>`<button class="card vcard" type="button" data-k="vo" data-i="${i}" aria-label="Putar volunteer ${i+1}"><video src="${x.video}#t=0.1" muted playsinline preload="metadata"></video><span class="vplay" aria-hidden="true">\u25b6</span></button>`).join('');
 document.querySelectorAll('[data-vol]').forEach(b=>b.addEventListener('click',()=>{const v=$('#vol');v.scrollBy({left:+b.dataset.vol*v.clientWidth*.8,behavior:RM?'auto':'smooth'})}));
