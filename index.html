@@ -485,6 +485,11 @@ dialog.lb::backdrop{background:rgba(8,3,20,.9);backdrop-filter:blur(6px)}
 .stack.wide.tall .card{aspect-ratio:3/4 !important}
 .stack.wide.tall.one{grid-template-columns:minmax(0,340px) !important;justify-content:center}
 .stack.wide.one{--cols:1 !important}
+.stack.wide.nat{display:flex;justify-content:center;align-items:flex-start}
+.stack.wide.nat .card{aspect-ratio:auto !important;min-width:0}
+.stack.wide.nat .card img{height:auto}
+.watch{display:inline-block;margin-top:18px;font-family:var(--f-pixel);font-size:12px;padding:10px 16px;border-radius:8px;background:var(--magenta);color:#fff;text-decoration:none}
+.watch:hover,.watch:focus-visible{filter:brightness(1.1)}
 </style>
 <style>html,body{margin:0}[hidden]{display:none!important}/* fixes: landscape frames, long titles */
 .proj .info{min-width:0}
@@ -653,7 +658,7 @@ dialog.lb::backdrop{background:rgba(8,3,20,.9);backdrop-filter:blur(6px)}
     <div class="rv-l">
       <span class="plate sm">MODULE 03</span>
       <h2 class="pxh md">Brand Event &amp; Project Coordination</h2>
-      <p class="lead">Events and projects I handled, from on-site support and shooting schedules to request tracking and internal documentation.</p>
+      <p class="lead">Projects and events I handled, from brand content and on-site support to shooting schedules, request tracking, and documentation.</p>
     </div>
     <div class="projects" id="evlist"></div>
   </div>
@@ -852,14 +857,22 @@ $('#vol').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='Arrow
 const PIN='https://i.pinimg.com/736x/';
 /* img: gambar pertama = besar di atas, dua berikutnya = kecil di bawah */
 const EV=[
+ {t:'MyApotek Content',c:'MyApotek',
+  d:'Branding through monthly content since August 2026: I plan concepts around brand goals and audience, then produce them, from design and video editing to on-camera talent, including 100+ product catalog designs a month.',
+  tags:['Branding','Content Planning','Video &amp; Design'],
+  img:['ev-myapotek.jpg'],nat:1},
+ {t:'Personal Branding Content',c:'Marcell Irawan',
+  d:'Helped create and edit personal branding content for Marcell Irawan, a Sydney property advisor and Principal at Britton Real Estate Australia. Footage is shot overseas and edited remotely.',
+  tags:['Personal Branding','Video Editing'],
+  img:['ev-personal.jpg'],nat:1},
  {t:'Brighton Annual Awards 2025',c:'Brighton Real Estate',
   d:'The company\'s biggest annual event (February 2026): 100+ developers, 21 banking partners, and 5,000+ agents. I kept technical operations running, coordinated multimedia deliverables, and managed 50+ event inventories.',
   tags:['Event','Multimedia'],
-  img:['ev-baa1.jpg','ev-baa2.jpg'],tall:1},
+  img:['ev-baa1.jpg','ev-baa2.jpg'],nat:1},
  {t:'BOC Awards 2025',c:'Brighton Real Estate',
   d:'Brighton One Connect, July 2025. I checked the multimedia for 465 winners across 7 award categories.',
   tags:['Event','Quality Control'],
-  img:['ev-boc.jpg']},
+  img:['ev-boc.jpg'],nat:1},
  {t:'Designmm.carrd.co',c:'Brighton Real Estate',
   d:'A Carrd website I built so 100+ branch admins can access design templates and creative materials in one place. Rated 10/10 effective in a user survey.',
   tags:['Carrd'],
@@ -867,43 +880,48 @@ const EV=[
  {t:'Shooting Scheduling',c:'Brighton Real Estate',
   d:'Managed shooting schedules and production: handling requests, building timelines, and assigning PICs for primary and secondary project shoots, agent photo sessions, drone shoots, and principal branding content.',
   tags:['Trello','Google Workspace'],
-  img:[PIN+'36/2e/d3/362ed328f4f45025a8b31d310dfc8a79.jpg']},
+  img:['ev-shooting.jpg'],nat:1},
  {t:'Project Tracking',c:'Brighton Real Estate',
   d:'End-to-end coordination of 400+ monthly design and multimedia requests: task assignment, timeline monitoring, reporting, and template approval to keep workflows efficient and the brand consistent.',
   tags:['Trello','Google Workspace'],
-  img:[PIN+'94/a4/50/94a450b49ff0107a1fad623631ca5d29.jpg']},
+  img:['ev-tracking.jpg'],nat:1},
  {t:'SOP Development',c:'Brighton Real Estate',
   d:'Developed and maintained SOPs, forms, modules, and internal documents with division managers, covering templates, approval and ISO registration, regular revisions, distribution, and document control.',
   tags:['Google Sheets','Visio','Miro'],
-  img:[PIN+'6d/70/46/6d70468518b0815329cbe0291bf1a836.jpg']},
+  img:['ev-sop.jpg'],nat:1},
  {t:'Display UKM 2023',c:'KMK St. Algonz',
   d:'Created content and supported the booth for a two-day student organization exhibition. Reached 4,200+ views and helped attract 150+ internship participants.',
   tags:['Event','Content'],
-  img:['st6.webp'],tall:1},
+  img:['ev-ukm.jpg'],nat:1},
  {t:'Algonz Charity &amp; Anniversary',c:'KMK St. Algonz',
   d:'Annual charity and anniversary event (May to November 2023), including a nursing home visit with activities for the elderly.',
   tags:['Video Editing','Teamwork'],
-  img:['ev-aca.jpg'],tall:1},
+  img:['ev-aca.jpg'],nat:1,
+  link:'https://drive.google.com/file/d/1PpL5bIs9hTKhtHcW0nKOwMcboSxNXm6O/view'},
  {t:'Kampung EMAS 2.0',c:'Universitas Airlangga',
   d:'Community program to reduce stunting (2023). Processed 200+ data points, made educational media, and ran a session for 50+ participants.',
   tags:['Education','Community'],
-  img:['ev-kampung2.jpg'],tall:1},
+  img:['ev-kampung.jpg'],nat:1},
  {t:'Dengteen',c:'Universitas Airlangga',
   d:'Product development: a high-fiber odeng made with mackerel, squid, soybean, and carrot for teenagers.',
-  tags:['Product Development'],
-  img:['ev-dengteen1.jpg','ev-dengteen2.jpg'],tall:1},
+  tags:['Product Development','HAKI'],
+  img:['ev-dengteen.jpg'],nat:1},
  {t:'Gluteen',c:'Universitas Airlangga',
   d:'Product development: kue lumpur reformulated with ganyong flour, pumpkin, and fiber creme for school-age adolescents.',
   tags:['Product Development'],
-  img:['ev-gluteen1.jpg','ev-gluteen2.jpg'],tall:1}
+  img:['ev-gluteen.jpg'],nat:1}
 ];
 
 $('#evlist').innerHTML=EV.map((p,i)=>{const n=String(i+1).padStart(2,'0');return `
  <article class="proj flip">
   <div class="info rv-l"><span class="num pixel">Project ${n} / ${String(EV.length).padStart(2,'0')}</span><h3>${p.t}</h3><p>${p.d}</p>
-   <div class="badges"><span class="badge client">${p.c}</span>${p.tags.map(x=>`<span class="badge">${x}</span>`).join('')}</div></div>
-  <div class="stack wide ${p.big?'span1':''} ${p.tall?'tall':''} ${p.img.length<2?'one':''} rv" style="--cols:${p.img.length<2?1:2}">${cardsHTML('ev'+i,p.img.map(src=>({src,cap:p.t})),false)}</div>
+   <div class="badges"><span class="badge client">${p.c}</span>${p.tags.map(x=>`<span class="badge">${x}</span>`).join('')}</div>${p.link?`<a class="watch" href="${p.link}" target="_blank" rel="noopener">&#9654; Watch video</a>`:''}</div>
+  <div class="stack wide ${p.nat?'nat':''} ${p.big?'span1':''} ${p.tall?'tall':''} ${p.img.length<2?'one':''} rv" style="--cols:${p.img.length<2?1:2}">${cardsHTML('ev'+i,p.img.map(src=>({src,cap:p.t})),false)}</div>
  </article>`}).join('');
+/* bingkai mengikuti rasio foto asli */
+document.querySelectorAll('#evlist .nat .card img').forEach(im=>{
+ const fit=()=>{const r=im.naturalWidth/im.naturalHeight,c=im.closest('.card');c.style.flex=r+' 1 0';c.style.maxWidth=Math.round(640*r)+'px'};
+ im.complete&&im.naturalWidth?fit():im.addEventListener('load',fit,{once:true})});
 })();
 
 /* ---- Landscape images get landscape frames ---- */
